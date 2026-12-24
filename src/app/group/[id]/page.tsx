@@ -17,10 +17,10 @@ export default async function GroupPage({ params }: { params: { id: string } }) 
 
   if (!group) notFound();
 
-  // Fetch members with profiles
+  // Fetch members with profiles (specify FK to avoid ambiguity with assigned_to)
   const { data: members } = await supabase
     .from('group_members')
-    .select('*, profiles(*)')
+    .select('*, profiles!group_members_user_id_fkey(*)')
     .eq('group_id', params.id)
     .order('joined_at');
 
