@@ -138,21 +138,25 @@ export function GroupDetailClient({
             </div>
           </div>
 
-          {/* Invite code */}
-          <div className="flex items-center gap-3 p-3 bg-surface rounded-theme border border-border">
-            <span className="text-sm text-muted">{t('inviteCode')}:</span>
-            <code className="text-lg font-mono font-bold text-primary tracking-widest">
-              {group.invite_code}
-            </code>
-            <button
-              onClick={handleCopyCode}
-              className="ml-auto text-muted hover:text-primary transition-colors"
-              title={tCommon('copy')}
-            >
-              {copied ? <Check className="w-5 h-5 text-green-500" /> : <Copy className="w-5 h-5" />}
-            </button>
-          </div>
-          <p className="text-xs text-muted mt-1">{t('inviteCodeHelp')}</p>
+          {/* Invite code — hidden after draw */}
+          {!group.draw_done && (
+            <>
+              <div className="flex items-center gap-3 p-3 bg-surface rounded-theme border border-border">
+                <span className="text-sm text-muted">{t('inviteCode')}:</span>
+                <code className="text-lg font-mono font-bold text-primary tracking-widest">
+                  {group.invite_code}
+                </code>
+                <button
+                  onClick={handleCopyCode}
+                  className="ml-auto text-muted hover:text-primary transition-colors"
+                  title={tCommon('copy')}
+                >
+                  {copied ? <Check className="w-5 h-5 text-green-500" /> : <Copy className="w-5 h-5" />}
+                </button>
+              </div>
+              <p className="text-xs text-muted mt-1">{t('inviteCodeHelp')}</p>
+            </>
+          )}
         </div>
 
         {/* Your Match */}
