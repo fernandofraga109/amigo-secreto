@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/navigation';
-import { X } from 'lucide-react';
+import { X, Loader2 } from 'lucide-react';
 import { createClient } from '@/lib/supabase/client';
 import { createInviteCode } from '@/lib/utils';
 
@@ -157,7 +157,8 @@ export function CreateGroupModal({ onClose }: CreateGroupModalProps) {
             <button type="button" onClick={onClose} className="btn-secondary">
               {tCommon('cancel')}
             </button>
-            <button type="submit" disabled={loading} className="btn-primary">
+            <button type="submit" disabled={loading} className="btn-primary flex items-center gap-2">
+              {loading && <Loader2 className="w-4 h-4 animate-spin" />}
               {loading ? tCommon('loading') : tCommon('save')}
             </button>
           </div>

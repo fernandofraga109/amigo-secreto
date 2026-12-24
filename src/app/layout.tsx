@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
+import { Suspense } from 'react';
 import { NextIntlClientProvider } from 'next-intl';
 import { getLocale, getMessages } from 'next-intl/server';
+import { TopLoader } from '@/components/ui/TopLoader';
 import '@/styles/globals.css';
 
 export const metadata: Metadata = {
@@ -20,6 +22,9 @@ export default async function RootLayout({
     <html lang={locale} data-theme="clean" suppressHydrationWarning>
       <body className="min-h-screen bg-background antialiased">
         <NextIntlClientProvider messages={messages}>
+          <Suspense>
+            <TopLoader />
+          </Suspense>
           {children}
         </NextIntlClientProvider>
       </body>

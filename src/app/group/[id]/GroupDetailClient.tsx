@@ -6,7 +6,7 @@ import { useRouter } from 'next/navigation';
 import {
   ArrowLeft, Copy, Check, Users, Gift, Calendar,
   DollarSign, Shuffle, Crown, ExternalLink, Plus,
-  Trash2, Sparkles, User
+  Trash2, Sparkles, User, Loader2
 } from 'lucide-react';
 import Link from 'next/link';
 import { Navbar } from '@/components/layout/Navbar';
@@ -232,7 +232,7 @@ export function GroupDetailClient({
                     disabled={drawLoading}
                     className="btn-primary flex items-center gap-2"
                   >
-                    <Shuffle className="w-4 h-4" />
+                    {drawLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Shuffle className="w-4 h-4" />}
                     {drawLoading ? tCommon('loading') : tCommon('confirm')}
                   </button>
                   <button onClick={() => setShowDrawConfirm(false)} className="btn-secondary">
