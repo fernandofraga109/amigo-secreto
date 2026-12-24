@@ -1,0 +1,68 @@
+/* ==========================================
+   THEME: Clean & Modern
+   ========================================== */
+[data-theme='clean'] {
+  --color-primary: #6366f1;
+  --color-primary-hover: #4f46e5;
+  --color-primary-light: #e0e7ff;
+  --color-secondary: #06b6d4;
+  --color-accent: #f59e0b;
+  --color-surface: #ffffff;
+  --color-surface-hover: #f8fafc;
+  --color-background: #f1f5f9;
+  --color-foreground: #0f172a;
+  --color-muted: #64748b;
+  --color-border: #e2e8f0;
+  --color-card: #ffffff;
+  --color-card-foreground: #1e293b;
+  --radius: 0.75rem;
+  --font-heading: 'Inter', system-ui, sans-serif;
+  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.06);
+  --shadow-card-hover: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* ==========================================
+   THEME: Fun & Festive
+   ========================================== */
+[data-theme='festive'] {
+  --color-primary: #dc2626;
+  --color-primary-hover: #b91c1c;
+  --color-primary-light: #fee2e2;
+  --color-secondary: #16a34a;
+  --color-accent: #eab308;
+  --color-surface: #fffbeb;
+  --color-surface-hover: #fef3c7;
+  --color-background: #fef9ee;
+  --color-foreground: #1c1917;
+  --color-muted: #78716c;
+  --color-border: #e7e5e4;
+  --color-card: #ffffff;
+  --color-card-foreground: #292524;
+  --radius: 1rem;
+  --font-heading: 'Inter', system-ui, sans-serif;
+  --shadow-card: 0 2px 8px rgba(220, 38, 38, 0.08), 0 1px 3px rgba(0, 0, 0, 0.06);
+  --shadow-card-hover: 0 6px 16px rgba(220, 38, 38, 0.12);
+}
+
+/* ==========================================
+   THEME: Dark & Elegant
+   ========================================== */
+[data-theme='dark'] {
+  --color-primary: #a78bfa;
+  --color-primary-hover: #8b5cf6;
+  --color-primary-light: #2e1065;
+  --color-secondary: #34d399;
+  --color-accent: #fbbf24;
+  --color-surface: #1e1b2e;
+  --color-surface-hover: #2a2640;
+  --color-background: #13111c;
+  --color-foreground: #f1f0f5;
+  --color-muted: #9ca3af;
+  --color-border: #374151;
+  --color-card: #1e1b2e;
+  --color-card-foreground: #e5e7eb;
+  --radius: 0.75rem;
+  --font-heading: 'Inter', system-ui, sans-serif;
+  --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.3);
+  --shadow-card-hover: 0 6px 20px rgba(167, 139, 250, 0.15);
+}

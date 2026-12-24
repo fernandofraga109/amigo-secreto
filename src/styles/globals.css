@@ -1,0 +1,78 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import './themes.css';
+
+@layer base {
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-heading);
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-primary text-white px-6 py-3 rounded-theme font-medium
+           hover:bg-primary-hover transition-all duration-200
+           focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2;
+  }
+
+  .btn-secondary {
+    @apply border-2 border-primary text-primary px-6 py-3 rounded-theme font-medium
+           hover:bg-primary-light transition-all duration-200;
+  }
+
+  .btn-danger {
+    @apply bg-red-500 text-white px-6 py-3 rounded-theme font-medium
+           hover:bg-red-600 transition-all duration-200;
+  }
+
+  .card {
+    @apply bg-card text-card-foreground rounded-theme border border-border p-6
+           transition-shadow duration-200;
+    box-shadow: var(--shadow-card);
+  }
+
+  .card:hover {
+    box-shadow: var(--shadow-card-hover);
+  }
+
+  .input-field {
+    @apply w-full px-4 py-3 rounded-theme border border-border bg-surface
+           text-foreground placeholder:text-muted
+           focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent
+           transition-all duration-200;
+  }
+
+  .label {
+    @apply block text-sm font-medium text-foreground mb-1.5;
+  }
+
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+
+  .badge-primary {
+    @apply badge bg-primary-light text-primary;
+  }
+
+  .badge-success {
+    @apply badge bg-green-100 text-green-800;
+  }
+
+  .badge-warning {
+    @apply badge bg-yellow-100 text-yellow-800;
+  }
+}
+
+/* Festive theme decorations */
+[data-theme='festive'] .festive-emoji::before {
+  content: '🎁';
+  margin-right: 0.5rem;
+}
+
+[data-theme='festive'] .card {
+  border-left: 3px solid var(--color-secondary);
+}
