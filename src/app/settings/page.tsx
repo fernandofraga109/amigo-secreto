@@ -59,8 +59,18 @@ export default function SettingsPage() {
       })
       .eq('id', profile.id);
 
+    // Set locale cookie so next-intl picks it up
+    document.cookie = `locale=${locale};path=/;max-age=${60 * 60 * 24 * 365};SameSite=Lax`;
+
     setSaving(false);
     setSaved(true);
+
+    // Reload to apply the new language across the app
+    if (locale !== profile.locale) {
+      window.location.reload();
+      return;
+    }
+
     setTimeout(() => setSaved(false), 3000);
   };
 

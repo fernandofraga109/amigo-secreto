@@ -1,11 +1,13 @@
 import { getRequestConfig } from 'next-intl/server';
+import { cookies } from 'next/headers';
 
 export default getRequestConfig(async () => {
-  // Default to pt-BR, can be overridden by user preference
-  const locale = 'pt-BR';
+  const cookieStore = await cookies();
+  const locale = cookieStore.get('locale')?.value || 'pt-BR';
+  const validLocale = ['pt-BR', 'en'].includes(locale) ? locale : 'pt-BR';
 
   return {
-    locale,
-    messages: (await import(`../messages/${locale}.json`)).default,
+    locale: validLocale,
+    messages: (await import(`../messages/${validLocale}.json`)).default,
   };
 });

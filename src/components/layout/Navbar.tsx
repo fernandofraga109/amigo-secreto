@@ -6,7 +6,6 @@ import Link from 'next/link';
 import { Gift, Menu, X, Settings, LogOut, Users } from 'lucide-react';
 import { createClient } from '@/lib/supabase/client';
 import { useRouter } from 'next/navigation';
-import { ThemeSwitcher } from '@/components/theme/ThemeSwitcher';
 
 type NavbarProps = {
   user?: { email?: string; display_name?: string } | null;
@@ -36,7 +35,6 @@ export function Navbar({ user }: NavbarProps) {
 
           {/* Desktop nav */}
           <div className="hidden md:flex items-center gap-4">
-            <ThemeSwitcher />
             {user ? (
               <>
                 <Link href="/dashboard" className="text-muted hover:text-foreground transition-colors flex items-center gap-1.5">
@@ -71,9 +69,6 @@ export function Navbar({ user }: NavbarProps) {
         {/* Mobile menu */}
         {menuOpen && (
           <div className="md:hidden border-t border-border py-4 space-y-3">
-            <div className="px-2 pb-3">
-              <ThemeSwitcher />
-            </div>
             {user ? (
               <>
                 <Link href="/dashboard" className="block px-2 py-2 text-foreground hover:text-primary transition-colors" onClick={() => setMenuOpen(false)}>

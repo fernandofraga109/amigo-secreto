@@ -46,16 +46,28 @@ export default function LoginPage() {
       });
       if (error) setError(error.message);
       else {
+        // Default locale cookie for new users
+        document.cookie = `locale=pt-BR;path=/;max-age=${60 * 60 * 24 * 365};SameSite=Lax`;
         router.push('/dashboard');
         router.refresh();
       }
     } else {
-      const { error } = await supabase.auth.signInWithPassword({
+      const { error, data } = await supabase.auth.signInWithPassword({
         email,
         password,
       });
       if (error) setError(error.message);
       else {
+        // Set locale cookie from user profile
+        if (data.user) {
+          const { data: profile } = await supabase
+            .from('profiles')
+            .select('locale')
+            .eq('id', data.user.id)
+            .single();
+          const userLocale = profile?.locale || 'pt-BR';
+          document.cookie = `locale=${userLocale};path=/;max-age=${60 * 60 * 24 * 365};SameSite=Lax`;
+        }
         router.push('/dashboard');
         router.refresh();
       }

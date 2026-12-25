@@ -10,7 +10,24 @@ export async function GET(request: Request) {
     const supabase = createServerSupabaseClient();
     const { error } = await supabase.auth.exchangeCodeForSession(code);
     if (!error) {
-      return NextResponse.redirect(`${origin}${next}`);
+      // Set locale cookie from user profile
+      const { data: { user } } = await supabase.auth.getUser();
+      const response = NextResponse.redirect(`${origin}${next}`);
+      if (user) {
+        const { data: profile } = await supabase
+          .from('profiles')
+          .select('locale')
+          .eq('id', user.id)
+          .single();
+        if (profile?.locale) {
+          response.cookies.set('locale', profile.locale, {
+            path: '/',
+            maxAge: 60 * 60 * 24 * 365,
+            sameSite: 'lax',
+          });
+        }
+      }
+      return response;
     }
   }
 
